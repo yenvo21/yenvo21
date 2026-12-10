@@ -1,0 +1,67 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": { "name": "dataset" },
+  "width": "container",
+  "height": "container",
+  "transform": [
+    { "calculate": "toString(datum['Year']) + ' · n=' + toString(datum['Bids'])", "as": "YearLabel" }
+  ],
+  "config": {
+    "font": "Segoe UI",
+    "view": { "stroke": "transparent" },
+    "axis": { "labelColor": "#605E5C", "titleColor": "#605E5C", "labelFontSize": 12, "domain": false, "ticks": false }
+  },
+  "encoding": {
+    "x": {
+      "field": "YearLabel",
+      "type": "ordinal",
+      "sort": { "field": "Year", "order": "ascending" },
+      "title": null,
+      "axis": { "labelAngle": 0, "labelPadding": 8 }
+    }
+  },
+  "layer": [
+    {
+      "mark": { "type": "rule", "color": "#12239E", "strokeWidth": 1.5 },
+      "encoding": {
+        "y": { "field": "P10", "type": "quantitative", "title": "Unit price ($)", "scale": { "zero": false }, "axis": { "format": "$,.0f", "grid": true, "gridColor": "#EDEBE9" } },
+        "y2": { "field": "P90" }
+      }
+    },
+    {
+      "mark": { "type": "tick", "color": "#12239E", "thickness": 1.5, "size": 20 },
+      "encoding": { "y": { "field": "P10", "type": "quantitative" } }
+    },
+    {
+      "mark": { "type": "tick", "color": "#12239E", "thickness": 1.5, "size": 20 },
+      "encoding": { "y": { "field": "P90", "type": "quantitative" } }
+    },
+    {
+      "mark": { "type": "bar", "color": "#C9D3F5", "stroke": "#12239E", "strokeWidth": 1.5, "width": { "band": 0.45 } },
+      "encoding": {
+        "y": { "field": "P25", "type": "quantitative" },
+        "y2": { "field": "P75" },
+        "tooltip": [
+          { "field": "Year", "type": "ordinal", "title": "Letting year" },
+          { "field": "Bids", "type": "quantitative", "title": "Bids (n)" },
+          { "field": "P10", "type": "quantitative", "format": "$,.2f" },
+          { "field": "P25", "type": "quantitative", "format": "$,.2f" },
+          { "field": "Median", "type": "quantitative", "format": "$,.2f" },
+          { "field": "P75", "type": "quantitative", "format": "$,.2f" },
+          { "field": "P90", "type": "quantitative", "format": "$,.2f" }
+        ]
+      }
+    },
+    {
+      "mark": { "type": "tick", "color": "#12239E", "thickness": 3.5, "size": 46 },
+      "encoding": { "y": { "field": "Median", "type": "quantitative" } }
+    },
+    {
+      "mark": { "type": "text", "align": "left", "dx": 28, "fontSize": 12, "fontWeight": "bold", "color": "#12239E" },
+      "encoding": {
+        "y": { "field": "Median", "type": "quantitative" },
+        "text": { "field": "Median", "type": "quantitative", "format": "$,.2f" }
+      }
+    }
+  ]
+}
