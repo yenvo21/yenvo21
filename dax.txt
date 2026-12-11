@@ -35,3 +35,10 @@ ADDCOLUMNS(
 )
 
 Item = SUMMARIZE(BidAwardedItems, BidAwardedItems[item_key], BidAwardedItems[item_code], BidAwardedItems[unit])
+
+Item Qty Bands =
+ADDCOLUMNS(
+    VALUES('Awarded Lines'[item_key]),
+    "Q33", CALCULATE(PERCENTILEX.INC('Awarded Lines', 'Awarded Lines'[line_qty], 1/3)),
+    "Q67", CALCULATE(PERCENTILEX.INC('Awarded Lines', 'Awarded Lines'[line_qty], 2/3))
+)
