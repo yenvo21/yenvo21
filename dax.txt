@@ -33,3 +33,5 @@ ADDCOLUMNS(
                            MAX(BidAwardedItems[quantity]),
                            SUM(BidAwardedItems[quantity])))
 )
+
+Item = SUMMARIZE(BidAwardedItems, BidAwardedItems[item_key], BidAwardedItems[item_code], BidAwardedItems[unit])
