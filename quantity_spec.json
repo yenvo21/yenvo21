@@ -1,0 +1,228 @@
+{
+  "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+  "data": {
+    "name": "dataset"
+  },
+  "width": "container",
+  "height": "container",
+  "transform": [
+    {
+      "calculate": "replace(datum['Qty Band'], ' (', '|(') + ' · n=' + toString(datum['Bids'])",
+      "as": "Label"
+    },
+    {
+      "calculate": "datum['Band Sort'] == 1 ? '#BB6128' : datum['Band Sort'] == 2 ? '#267245' : '#226077'",
+      "as": "Stroke"
+    },
+    {
+      "calculate": "datum['Band Sort'] == 1 ? '#F2DCCD' : datum['Band Sort'] == 2 ? '#D3E6DA' : '#CFE0E7'",
+      "as": "Fill"
+    }
+  ],
+  "config": {
+    "font": "Segoe UI",
+    "view": {
+      "stroke": "transparent"
+    },
+    "axis": {
+      "labelColor": "#53565A",
+      "titleColor": "#53565A",
+      "labelFontSize": 12,
+      "domain": false,
+      "ticks": false
+    }
+  },
+  "encoding": {
+    "x": {
+      "field": "Label",
+      "type": "ordinal",
+      "sort": {
+        "field": "Band Sort",
+        "order": "ascending"
+      },
+      "title": null,
+      "axis": {
+        "labelAngle": 0,
+        "labelPadding": 8,
+        "labelLimit": 300,
+        "labelExpr": "split(datum.label, '|')",
+        "labelLineHeight": 15
+      }
+    }
+  },
+  "layer": [
+    {
+      "mark": {
+        "type": "rule",
+        "strokeWidth": 1.5
+      },
+      "encoding": {
+        "y": {
+          "field": "P10",
+          "type": "quantitative",
+          "title": "Unit price ($)",
+          "scale": {
+            "zero": false
+          },
+          "axis": {
+            "format": "$,.2f",
+            "grid": true,
+            "gridColor": "#EDEBE9"
+          }
+        },
+        "y2": {
+          "field": "P90"
+        },
+        "color": {
+          "field": "Stroke",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "thickness": 1.5,
+        "size": 22
+      },
+      "encoding": {
+        "y": {
+          "field": "P10",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "Stroke",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "thickness": 1.5,
+        "size": 22
+      },
+      "encoding": {
+        "y": {
+          "field": "P90",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "Stroke",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "bar",
+        "strokeWidth": 1.5,
+        "width": {
+          "band": 0.4
+        }
+      },
+      "encoding": {
+        "y": {
+          "field": "P25",
+          "type": "quantitative"
+        },
+        "y2": {
+          "field": "P75"
+        },
+        "fill": {
+          "field": "Fill",
+          "type": "nominal",
+          "scale": null
+        },
+        "stroke": {
+          "field": "Stroke",
+          "type": "nominal",
+          "scale": null
+        },
+        "tooltip": [
+          {
+            "field": "Qty Band",
+            "type": "nominal",
+            "title": "Job size"
+          },
+          {
+            "field": "Bids",
+            "type": "quantitative",
+            "title": "Bids (n)"
+          },
+          {
+            "field": "P10",
+            "type": "quantitative",
+            "format": "$,.2f"
+          },
+          {
+            "field": "P25",
+            "type": "quantitative",
+            "format": "$,.2f"
+          },
+          {
+            "field": "Median",
+            "type": "quantitative",
+            "format": "$,.2f"
+          },
+          {
+            "field": "P75",
+            "type": "quantitative",
+            "format": "$,.2f"
+          },
+          {
+            "field": "P90",
+            "type": "quantitative",
+            "format": "$,.2f"
+          }
+        ]
+      }
+    },
+    {
+      "mark": {
+        "type": "tick",
+        "thickness": 3.5,
+        "size": 48
+      },
+      "encoding": {
+        "y": {
+          "field": "Median",
+          "type": "quantitative"
+        },
+        "color": {
+          "field": "Stroke",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    },
+    {
+      "mark": {
+        "type": "text",
+        "align": "left",
+        "dx": 30,
+        "fontSize": 12,
+        "fontWeight": "bold"
+      },
+      "encoding": {
+        "y": {
+          "field": "Median",
+          "type": "quantitative"
+        },
+        "text": {
+          "field": "Median",
+          "type": "quantitative",
+          "format": "$,.2f"
+        },
+        "color": {
+          "field": "Stroke",
+          "type": "nominal",
+          "scale": null
+        }
+      }
+    }
+  ]
+}
