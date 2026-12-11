@@ -42,3 +42,13 @@ ADDCOLUMNS(
     "Q33", CALCULATE(PERCENTILEX.INC('Awarded Lines', 'Awarded Lines'[line_qty], 1/3)),
     "Q67", CALCULATE(PERCENTILEX.INC('Awarded Lines', 'Awarded Lines'[line_qty], 2/3))
 )
+
+Band Q33 =
+VAR thisItem = 'Awarded Lines'[item_key]
+VAR x =
+    PERCENTILEX.INC(
+        FILTER(ALL('Awarded Lines'), 'Awarded Lines'[item_key] = thisItem),
+        'Awarded Lines'[line_qty],
+        1/3)
+RETURN
+    IF(x >= 10, ROUND(x, 1 - INT(LOG10(x))), ROUND(x, 1))
