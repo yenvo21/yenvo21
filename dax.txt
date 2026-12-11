@@ -17,3 +17,19 @@ SWITCH(BidItems[Band Sort],
     1, "Small (under " & a & " " & u & ")",
     2, "Medium (" & a & " – " & b & " " & u & ")",
        "Large (over " & b & " " & u & ")")
+
+
+
+Awarded Lines =
+ADDCOLUMNS(
+    SUMMARIZE(BidAwardedItems,
+        BidAwardedItems[proposal_item_id],
+        BidAwardedItems[item_key],
+        BidAwardedItems[unit]),
+    "letting_date", CALCULATE(MIN(BidAwardedItems[letting_date])),
+    "unit_price",   CALCULATE(MIN(BidAwardedItems[unit_price])),
+    "line_qty",     CALCULATE(
+                        IF(DISTINCTCOUNT(BidAwardedItems[quantity]) = 1,
+                           MAX(BidAwardedItems[quantity]),
+                           SUM(BidAwardedItems[quantity])))
+)
