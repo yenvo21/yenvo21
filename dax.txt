@@ -1,0 +1,19 @@
+dax 
+Band Q33 = LOOKUPVALUE('Item Qty Bands'[Q33 Nice], 'Item Qty Bands'[item_key], BidItems[item_key])
+Band Q67 = LOOKUPVALUE('Item Qty Bands'[Q67 Nice], 'Item Qty Bands'[item_key], BidItems[item_key])
+
+Band Sort =
+SWITCH(TRUE(),
+    BidItems[project_qty] < BidItems[Band Q33], 1,
+    BidItems[project_qty] < BidItems[Band Q67], 2,
+    3)
+
+Qty Band =
+VAR u = BidItems[unit]
+VAR a = FORMAT(BidItems[Band Q33], "#,0")
+VAR b = FORMAT(BidItems[Band Q67], "#,0")
+RETURN
+SWITCH(BidItems[Band Sort],
+    1, "Small (under " & a & " " & u & ")",
+    2, "Medium (" & a & " – " & b & " " & u & ")",
+       "Large (over " & b & " " & u & ")")
