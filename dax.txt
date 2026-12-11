@@ -61,3 +61,20 @@ VAR x =
     )
 RETURN
     IF(x >= 10, ROUND(x, 1 - INT(LOG10(x))), ROUND(x, 1))
+
+
+Band Sort =
+SWITCH(TRUE(),
+    'Awarded Lines'[line_qty] < 'Awarded Lines'[Band Q33], 1,
+    'Awarded Lines'[line_qty] < 'Awarded Lines'[Band Q67], 2,
+    3)
+
+Qty Band =
+VAR u = 'Awarded Lines'[unit]
+VAR a = FORMAT('Awarded Lines'[Band Q33], "#,0")
+VAR b = FORMAT('Awarded Lines'[Band Q67], "#,0")
+RETURN
+    SWITCH('Awarded Lines'[Band Sort],
+        1, "Small (under " & a & " " & u & ")",
+        2, "Medium (" & a & " – " & b & " " & u & ")",
+           "Large (over " & b & " " & u & ")")
