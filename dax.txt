@@ -90,3 +90,21 @@ VAR Qty =
     CALCULATE(SUM('Awarded Lines'[line_qty]), 'Awarded Lines'[line_qty] > 0)
 RETURN
 IF(HASONEVALUE(Item[item_key]), DIVIDE(Dollars, Qty))
+
+Median Small =
+CALCULATE([Median], 'Awarded Lines'[Band Sort] = 1)
+Median Large =
+CALCULATE([Median], 'Awarded Lines'[Band Sort] = 3)
+Small Job Premium =
+VAR SmallBids = CALCULATE(COUNTROWS('Awarded Lines'), 'Awarded Lines'[Band Sort] = 1)
+VAR LargeBids = CALCULATE(COUNTROWS('Awarded Lines'), 'Awarded Lines'[Band Sort] = 3)
+VAR Ratio     = DIVIDE([Median Small], [Median Large])
+RETURN
+IF(
+    HASONEVALUE(Item[item_key]) && SmallBids >= 5 && LargeBids >= 5,
+    Ratio - 1
+)
+Premium Subtitle =
+"Small " & FORMAT([Median Small], "$#,0.00") &
+" vs Large " & FORMAT([Median Large], "$#,0.00") &
+" per " & SELECTEDVALUE(Item[unit])
