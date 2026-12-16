@@ -78,3 +78,15 @@ RETURN
         1, "Small (under " & a & " " & u & ")",
         2, "Medium (" & a & " – " & b & " " & u & ")",
            "Large (over " & b & " " & u & ")")
+
+
+Weighted Avg Unit Price =
+VAR Dollars =
+    SUMX(
+        FILTER('Awarded Lines', 'Awarded Lines'[line_qty] > 0),
+        'Awarded Lines'[unit_price] * 'Awarded Lines'[line_qty]
+    )
+VAR Qty =
+    CALCULATE(SUM('Awarded Lines'[line_qty]), 'Awarded Lines'[line_qty] > 0)
+RETURN
+IF(HASONEVALUE(Item[item_key]), DIVIDE(Dollars, Qty))
