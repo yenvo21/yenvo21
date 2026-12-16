@@ -108,3 +108,13 @@ Premium Subtitle =
 "Small " & FORMAT([Median Small], "$#,0.00") &
 " vs Large " & FORMAT([Median Large], "$#,0.00") &
 " per " & SELECTEDVALUE(Item[unit])
+
+Premium Color =
+VAR p = [Small Job Premium]
+RETURN
+SWITCH(
+    TRUE(),
+    ISBLANK(p), "#53565A",   -- grey: not enough bids
+    p > 0.60,   "#A4262C",   -- red: small jobs cost much more than usual
+    "#267245"                -- green: within the normal range
+)
