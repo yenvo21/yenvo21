@@ -118,3 +118,27 @@ SWITCH(
     p > 0.60,   "#A4262C",   -- red: small jobs cost much more than usual
     "#267245"                -- green: within the normal range
 )
+
+Metric Value =
+VAR m    = SELECTEDVALUE(Glossary[Metric])
+VAR unit = SELECTEDVALUE(Item[unit])
+RETURN
+IF(
+    NOT HASONEVALUE(Item[item_key]),
+    "Select one bid item",
+    SWITCH(
+        m,
+        "Median unit price",       FORMAT([Median Unit Price 5Y], "$#,0.00"),
+        "Qty-weighted average",    FORMAT([Weighted Avg Unit Price 5Y], "$#,0.00"),
+        "Typical range (P25-P75)", FORMAT([P25], "$#,0.00") & " – " & FORMAT([P75], "$#,0.00"),
+        "Full range (P10-P90)",    FORMAT([P10], "$#,0.00") & " – " & FORMAT([P90], "$#,0.00"),
+        "Median YoY change",       FORMAT([Median YoY], "+0.0%;-0.0%;0.0%"),
+        "Quantity bands",          FORMAT(MAX('Awarded Lines'[Band Q33]), "#,0") & " / " &
+                                   FORMAT(MAX('Awarded Lines'[Band Q67]), "#,0") & " " & unit,
+        "Small job premium",       FORMAT([Small Job Premium], "+0%;-0%;0%"),
+        "Bids (proposal lines)",   FORMAT([Bids], "#,0"),
+        "Projects",                FORMAT([Projects], "#,0"),
+        "Total quantity",          FORMAT(SUM('Awarded Lines'[line_qty]), "#,0") & " " & unit,
+        "–"
+    )
+)
